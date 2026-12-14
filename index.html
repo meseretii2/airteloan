@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airtel Congo | Portail de Pret Instantane</title>
+  <style>
+    :root {
+      --primary: #e90000;
+      --primary-dark: #2d2d2d;
+      --primary-light: #fff5f5;
+      --primary-border: #fecaca;
+      --accent: #000000;
+      --bg: #f5f5f5;
+      --card: #ffffff;
+      --text: #2d2d2d;
+      --muted: #555555;
+      --border: #dcdcdc;
+      --error: #d40000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 470px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--primary-dark) 42%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 20px 22px;
+      border-bottom: 4px solid var(--primary);
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      background: #ffffff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .header p {
+      font-size: 0.82rem;
+      opacity: 0.96;
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      background: #e5e5e5;
+      height: 6px;
+    }
+
+    .progress-fill {
+      background: var(--primary);
+      height: 100%;
+      width: 20%;
+      transition: width 0.25s ease;
+    }
+
+    .body {
+      padding: 22px;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .step-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .step-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .tuner-card {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .tuner-label {
+      font-size: 0.75rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+    }
+
+    .tuner-amount {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .range-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .term-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .term-pill {
+      padding: 9px 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .term-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+    }
+
+    .metric-box.highlight {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .metric-name {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .metric-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-box.highlight .metric-val {
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .row-split {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      outline: none;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .code-input {
+      text-align: center;
+      letter-spacing: 8px;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      touch-action: manipulation;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    .waiting-box {
+      text-align: center;
+      padding: 20px 8px;
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 4px solid #e5e5e5;
+      border-top-color: var(--primary);
+      border-right-color: var(--accent);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .dev-box {
+      margin-top: 14px;
+      padding: 10px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      display: none;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      background: #dcfce7;
+      color: #15803d;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="brand-row">
+        <h1 id="brand-title">Airtel Congo</h1>
+        <div class="header-controls">
+          <span class="badge" id="brand-badge">Prets FCFA (+242)</span>
+          <button type="button" class="lang-btn" id="lang-toggle">EN</button>
+        </div>
+      </div>
+      <p id="brand-subtitle">Calculateur de Pret Airtel & Verification OTP Unique</p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="body">
+      <!-- Step 1: Loan Calculator -->
+      <div id="step-1" class="step active">
+        <div class="step-title" id="step1-title">1. Calculer votre pret</div>
+        <div class="step-sub" id="step1-sub">Choisissez le montant en FCFA (500 - 500 000 FCFA) et la duree.</div>
+
+        <div class="tuner-card">
+          <div class="tuner-label" id="tuner-label">Montant selectionne (FCFA)</div>
+          <div class="tuner-amount" id="tuner-display">500 FCFA</div>
+          <input type="range" id="loan-tuner" min="500" max="500000" step="500" value="500" />
+          <div class="range-bounds">
+            <span>500 FCFA</span>
+            <span>500 000 FCFA</span>
+          </div>
+        </div>
+
+        <label id="term-label">Duree de remboursement</label>
+        <div class="term-pills" id="term-pills">
+          <button type="button" class="term-pill" data-months="3">3 Mois</button>
+          <button type="button" class="term-pill active" data-months="6">6 Mois</button>
+          <button type="button" class="term-pill" data-months="12">12 Mois</button>
+          <button type="button" class="term-pill" data-months="24">24 Mois</button>
+          <button type="button" class="term-pill" data-months="36">36 Mois</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box highlight">
+            <div class="metric-name" id="metric-monthly-name">Mensualite</div>
+            <div class="metric-val" id="calc-monthly">174 FCFA</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name" id="metric-rate-name">Taux d'interet</div>
+            <div class="metric-val" id="calc-rate">15.0% / an</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name" id="metric-interest-name">Interets totaux</div>
+            <div class="metric-val" id="calc-interest">44 FCFA</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name" id="metric-total-name">Total a payer</div>
+            <div class="metric-val" id="calc-total">544 FCFA</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn" id="btn-step1-next">Continuer</button>
+      </div>
+
+      <!-- Step 2: Country, Phone Number & PIN -->
+      <div id="step-2" class="step">
+        <div class="step-title" id="step2-title">2. Pays, Numero & code PIN</div>
+        <div class="step-sub" id="step2-sub">Renseignez votre pays, numero et code PIN, puis soumettez pour approbation admin.</div>
+
+        <div class="form-group">
+          <label for="country-name" id="label-country">Pays</label>
+          <input type="text" id="country-name" value="Congo" placeholder="Congo" />
+          <div id="country-error" class="error-msg">Entrez un nom de pays valide.</div>
+        </div>
+
+        <div class="form-group">
+          <div class="row-split">
+            <div>
+              <label for="county-code" id="label-code">Indicatif</label>
+              <input type="text" id="county-code" value="+242" placeholder="+242" />
+            </div>
+            <div>
+              <label for="phone-number" id="label-phone">Numero de telephone</label>
+              <input type="tel" id="phone-number" placeholder="ex. 051234567" />
+            </div>
+          </div>
+          <div id="code-error" class="error-msg">Entrez un indicatif valide (ex. +242).</div>
+          <div id="phone-error" class="error-msg">Entrez un numero de telephone valide.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="pin-input" id="label-pin">Code PIN</label>
+          <input type="password" id="pin-input" class="code-input" inputmode="numeric" maxlength="4" placeholder="0000" />
+          <div id="pin-error" class="error-msg">Veuillez entrer un code PIN a 4 chiffres.</div>
+        </div>
+
+        <div id="submit-error" class="error-msg" style="margin-bottom: 10px;"></div>
+        <button type="button" class="btn" id="pin-submit-btn">Soumettre a l'admin</button>
+        <button type="button" class="btn btn-secondary" id="btn-step2-back">Retour</button>
+      </div>
+
+      <!-- Step 3: Waiting for Admin Approval -->
+      <div id="step-3" class="step">
+        <div class="waiting-box">
+          <div class="spinner"></div>
+          <div class="step-title" id="waiting-title">En attente de l'approbation admin</div>
+          <p class="step-sub" id="waiting-desc" style="margin-top: 8px;">
+            La demande <strong id="waiting-ref">ACG-...</strong> est en attente de validation.<br />
+            Veuillez patienter pendant que l'admin examine votre demande.
+          </p>
+          <div id="dev-helper-box" class="dev-box"></div>
+        </div>
+      </div>
+
+      <!-- Step 4: One-Time 6-Digit OTP -->
+      <div id="step-4" class="step">
+        <div class="step-title" id="step4-title">4. Code OTP unique (6 chiffres)</div>
+        <div class="step-sub" id="otp-prompt-text">
+          Entrez votre <strong>code OTP unique a 6 chiffres</strong>, puis validez et attendez la decision de l'admin.
+        </div>
+
+        <div class="form-group">
+          <label for="otp-input" id="label-otp">Code OTP unique (6 chiffres)</label>
+          <input type="text" id="otp-input" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" />
+          <div id="otp-error" class="error-msg">Veuillez entrer un code OTP unique valide a 6 chiffres.</div>
+        </div>
+
+        <button type="button" class="btn" id="otp-verify-btn">Valider le code OTP unique</button>
+      </div>
+
+      <!-- Step 5: Final Decision -->
+      <div id="step-5" class="step">
+        <div class="waiting-box">
+          <div class="success-icon" id="final-icon">OK</div>
+          <div class="step-title" id="final-title">Demande approuvee</div>
+          <p class="step-sub" id="final-message" style="margin-top: 8px;">
+            Votre demande de pret Airtel Congo est terminee.
+          </p>
+          <button type="button" class="btn" id="btn-reset">Nouvelle demande</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+  </html>
+                                                                                           
